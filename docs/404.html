@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noindex">
+        <title>404 — Lost in Uruk | Shadow of Set</title>
+        <script>
+            // A missing URL may be several levels below the site root.
+            if (location.protocol !== 'file:' && !location.pathname.endsWith('/404.html')) {
+                const base = document.createElement('base');
+                const project = location.hostname.endsWith('.github.io') && location.pathname.split('/').length > 2;
+                base.href = project ? '/' + location.pathname.split('/')[1] + '/' : '/';
+                document.head.append(base);
+            }
+        </script>
+        <link rel="icon" href="img/favicon.png">
+        <link rel="stylesheet" href="styles/temple.css">
+    </head>
+    <body class="lost">
+        <main>
+            <div class="lost-scene">
+                <img src="img/mummy-run.webp" width="3168" height="1386" alt="Tutankhamen dodging spears">
+                <div class="error-code">404</div>
+            </div>
+            <h1>Lost in Uruk</h1>
+            <p>Tutankhamen found the trap. The page is still missing.</p>
+            <div class="actions">
+                <a href="index.html">Back to Home</a>
+                <a href="walkthroughs.html">Walkthroughs</a>
+            </div>
+        </main>
+    </body>
+</html>
