@@ -33,7 +33,7 @@ if (viewer?.showModal) {
     function show(index) {
         current = (index + shots.length) % shots.length;
         image.src = shots[current].href;
-        image.alt = 'Screenshot ' + (current + 1);
+        image.alt = shots[current].querySelector('img').alt;
         counter.textContent = (current + 1) + ' / ' + shots.length;
         if (!viewer.open) viewer.showModal();
     }
@@ -120,8 +120,9 @@ function showRelease({ date, areas }) {
         dateStyle: 'long', timeZone: 'UTC'
     });
     const text = section.querySelector('p');
-    text.textContent = areas.slice(0, 5).join(' Â· ');
-    if (areas.length > 5) text.textContent += ' Â· +' + (areas.length - 5) + ' more';
+    const labels = areas.slice(0, 5);
+    if (areas.length > 5) labels.push('+' + (areas.length - 5) + ' more');
+    text.textContent = labels.join(' \u00B7 ');
     text.hidden = !areas.length;
     section.querySelector('a').href = 'changelogs.html#latest';
 }
