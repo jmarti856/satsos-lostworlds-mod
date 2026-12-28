@@ -564,6 +564,10 @@ footer small {
 }
 
 /* Installation and release notes */
+#InstallationGuide h1 {
+    font-size: min(7vw, clamp(28px, 3vw, 35px));
+}
+
 .install, .year-header, .update-entry, .update-details, #CodeBox, .search-bar {
     border: 1px solid #b68b53;
     border-radius: 4px;
